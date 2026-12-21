@@ -19,7 +19,7 @@ export function frost(hud, source) {
     toggle = false
   let W, H
   function resize() {
-    const scale = Math.min(1.6, devicePixelRatio)
+    const scale = Math.min(2, devicePixelRatio)
     W = canvas.width = canvas.clientWidth * scale
     H = canvas.height = canvas.clientHeight * scale
     drops.length = 0

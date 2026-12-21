@@ -279,7 +279,7 @@ function resize() {
   fitSky()
   let w = innerWidth,
     h = innerHeight
-  renderer.setPixelRatio(Math.min(1.65, devicePixelRatio, Math.sqrt(3100000 / (w * h))))
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio, Math.sqrt(3800000 / (w * h))))
   renderer.setSize(w, h, false)
   renderer.getDrawingBufferSize(uni.res.value)
   target.setSize(uni.res.value.x, uni.res.value.y)

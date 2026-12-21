@@ -39,7 +39,7 @@ export function stage(){
  }
  function resize(){
  const w=canvas.clientWidth,h=canvas.clientHeight
- let ratio=Math.min(devicePixelRatio,[.86,1.08,1.6,2.15][level],Math.sqrt([800000,1450000,2500000,4500000][level]/(w*h)))
+ let ratio=Math.min(devicePixelRatio,[1,1.9,2.15,2.5][level],Math.sqrt([1100000,2600000,3600000,5500000][level]/(w*h)))
  renderer.setPixelRatio(ratio);renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()
  }
  resize()

@@ -17,7 +17,7 @@ export function texture(w, h, draw) {
   draw(c.getContext('2d'), w, h)
   let m = new T.CanvasTexture(c)
   m.colorSpace = T.SRGBColorSpace
-  m.anisotropy = 4
+  m.anisotropy = 8
   return m
 }
 const grain = texture(256, 256, (c) => {
