@@ -1,0 +1,28 @@
+#controls{pointer-events:none;position:absolute;inset:0}
+#controls>*{pointer-events:auto}
+.rail-bar,.rail-scenes,.rail-nav,.rail-tape,.rail-edit,.rail-meter,.rail-file{position:absolute;display:flex;gap:6px;align-items:center;z-index:3}
+.rail-bar,.rail-scenes,.rail-edit,.rail-nav,.rail-file{border-radius:16px;background:#f7ecd6;box-shadow:0 5px 18px #28190540,0 1px 1px #927958,inset 0 0 0 1px #fff8df;padding:6px;color:#14363b}
+.rail-scenes{top:22px;left:2.7%}
+.rail-scenes button,.rail-bar button:not(.cta),.rail-nav button,.rail-edit button,.rail-file button{background:none;box-shadow:none;border-color:transparent}
+.rail-scenes .wr-btn[aria-pressed=true],.rail-bar .wr-btn[aria-pressed=true],.rail-nav .wr-btn[aria-pressed=true],.rail-edit .wr-btn[aria-pressed=true]{background:#195259}
+.rail-bar{bottom:3.1%;left:50%;transform:translateX(-50%)}
+.rail-nav{right:2.7%;top:22px}
+.rail-nav .wr-btn:not(:has(span)),.rail-bar .wr-btn:not(:has(span)){padding-inline:11px}
+.rail-bar .split{height:21px;width:1px;background:#b8a68c;margin:0 2px;flex-shrink:0}
+.rail-select{border:none!important;max-width:152px;color:#18444b;background:transparent;font-weight:bold;cursor:pointer}
+.rail-select option{color:var(--ink);background:#fbf1d5}
+#controls>.rail-hint{position:absolute;bottom:calc(3.1% + 72px);left:50%;transform:translateX(-50%);pointer-events:none;width:max-content;max-width:94%;text-align:center;font-size:13px;color:#fff6d9;letter-spacing:1px;text-shadow:0 1px 3px #1f180c;background:#301707ae;padding:7px 18px;border-radius:40px}
+.rail-edit{right:2.7%;top:100px;display:grid;padding:13px;gap:13px;width:206px}
+.rail-edit label{display:grid;gap:4px;grid-template-columns:4em 1fr;align-items:center}
+.rail-edit input{accent-color:#933829}
+.rail-meter{top:24px;left:2.7%;display:grid;width:224px;color:#123b3e;background:#fff4dc;border-radius:4px;padding:9px 12px;box-shadow:0 4px 16px #041d2f44;transform:rotate(-1deg)}
+.rail-meter canvas{width:100%}.rail-meter div{display:flex;justify-content:space-between;font:600 13px Georgia,serif}
+.rail-file{top:92px;right:2.7%;padding:17px;display:grid;max-height:55vh;overflow:auto;width:min(93vw,315px)}
+.rail-file label{cursor:pointer}.rail-file input:not([type=file]){color:var(--ink);min-width:0;width:100%;border:1px solid #9e9077!important}
+.rail-file .wr-btn{border:1px solid #94734d47}.rail-file small{font-size:12px}.rail-file button span{text-overflow:ellipsis;max-width:226px;overflow:hidden}
+@media(max-width:900px){.rail-scenes,.rail-nav,.rail-edit,.rail-bar{gap:2px}.rail-bar .wr-btn,.rail-scenes .wr-btn,.rail-nav .wr-btn{padding:8px 10px}.rail-meter{width:180px}}
+@media(max-width:740px){.rail-scenes{top:12px;left:50%;transform:translateX(-50%);white-space:nowrap}.rail-nav{top:76px;right:50%;transform:translateX(50%);white-space:nowrap;padding:3px}.rail-meter+.rail-nav{top:12px;right:8px;transform:none;flex-direction:column}.rail-meter+.rail-nav button>span{display:none}.rail-bar{width:max-content;max-width:96%;flex-wrap:wrap;justify-content:center;bottom:max(12px,env(safe-area-inset-bottom))}.rail-bar .wr-btn,.rail-scenes .wr-btn,.rail-nav .wr-btn{min-height:37px;padding:6px 9px}.rail-bar .wr-btn:not(:has(span)){padding-inline:8px}.rail-bar .split{display:none}.rail-scenes svg{width:16px}.rail-scenes .wr-btn{font-size:12px;gap:4px}.rail-meter{left:8px;top:12px;width:134px;padding:6px 7px}.rail-meter div{font-size:11px}.rail-select{padding:3px 6px;max-width:119px;min-height:36px}#controls>.rail-hint{bottom:125px;font-size:12px;letter-spacing:0}.rail-edit{width:96%;top:auto;right:2%;bottom:124px;display:flex;flex-wrap:wrap;gap:6px;padding:7px;justify-content:center}.rail-edit label{width:30%;display:flex;flex-direction:column;gap:2px;font-size:12px}.rail-edit .wr-btn{min-height:29px}.rail-file{top:125px}.rail-bar [data-do=draw] span,.rail-bar [data-do=edit] span{display:none}}
+@media(max-height:540px){.rail-scenes,.rail-nav{top:6px;padding:2px}.rail-nav{right:1%;transform:none}.rail-scenes{left:1%;transform:none}.rail-scenes .wr-btn{font-size:12px}.rail-bar{bottom:5px;padding:4px}.rail-bar .wr-btn{padding-block:2px;min-height:34px}#controls>.rail-hint{display:none}.rail-meter{width:140px;top:8px}.rail-edit{top:60px;right:1%;bottom:auto;width:160px;display:grid}.rail-file{top:60px}}
+.rail-scenes{max-width:66vw;overflow-x:auto;scrollbar-width:thin;white-space:nowrap}
+@media(max-width:740px){.rail-scenes{max-width:96vw}}
+@media(max-height:540px){.rail-scenes{max-width:61vw}}

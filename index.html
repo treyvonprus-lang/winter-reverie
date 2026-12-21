@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="app-id" content="winter-reverie" />
+    <script id="local-view">
+      if (location.protocol === 'file:') {
+        location.replace('./Winter-Reverie.html' + location.search + location.hash)
+      }
+    </script>
+    <meta name="description" content="翻开立体童话书，画一条过山车轨道，或给朋友寄一座瓶中雪景。冬日奇境，六个可玩的节日故事。"/>
+    <title>Winter Reverie · 冬日奇境</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div id="winter"></div><main id="space"><canvas id="atelier"></canvas><div id="controls"></div></main><div id="wr-tip" hidden></div><div id="load"><span>冬日奇境</span><progress max="4" value="0"></progress></div>
+    <canvas id="world"></canvas>
+    <div id="veil"></div>
+    <div id="ui"></div>
+    <div id="layer"></div>
+    <div id="toast"></div>
+    <script type="module" id="online-app">
+      if (location.protocol !== 'file:') {
+        import('./src/entry.js').catch(() => {
+          document.querySelector('#load').innerHTML = '<p>未能载入冬日奇境</p><a href="./classic.html">打开原版圣诞游园会</a><button onclick="location.reload()">重新加载</button>'
+        })
+      }
+    </script>
+  </body>
+</html>
+
+
