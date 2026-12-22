@@ -1,5 +1,7 @@
 import './style.css'
 import './winter.css'
+import { initPwa } from './pwa.js'
+initPwa()
 import { createElement, BookOpen, Expand, Settings2, ChevronDown, X, Menu } from 'lucide'
 const params = new URLSearchParams(location.search)
 if(params.get('scene')==='album'){params.set('scene','book');try{history.replaceState(null,'','?'+params)}catch{}}

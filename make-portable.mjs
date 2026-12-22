@@ -41,6 +41,7 @@ document.body.style.backgroundImage='url('+window.winterNight+')'
 css = css.replaceAll('/night.png', 'data:,')
 let html = (await readFile('index.html', 'utf8'))
   .replace(/<script id="local-view">[\s\S]*?<\/script>/, '')
+  .replace(/\s*<link rel="(?:manifest|icon|apple-touch-icon)"[^>]*>/g, '')
   .replace('</head>', () => '<style>' + css + '</style></head>')
   .replace(
     /<script type="module" id="online-app">[\s\S]*?<\/script>/,
