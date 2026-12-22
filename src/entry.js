@@ -1,7 +1,9 @@
 import './style.css'
 import './winter.css'
 import { initPwa } from './pwa.js'
+import { initI18n, setLang, getLang, translateText } from './i18n.js'
 initPwa()
+initI18n()
 import { createElement, BookOpen, Expand, Settings2, ChevronDown, X, Menu } from 'lucide'
 const params = new URLSearchParams(location.search)
 if(params.get('scene')==='album'){params.set('scene','book');try{history.replaceState(null,'','?'+params)}catch{}}
@@ -22,13 +24,13 @@ const page = params.has('room')
 const $ = (s) => document.querySelector(s)
 const svg = (k) => createElement(k).outerHTML
 document.body.dataset.page = page
-document.title = pages[page] + ' · Winter Reverie 冬日奇境'
+document.title = translateText(pages[page] + ' · Winter Reverie 冬日奇境')
 const short={book:'童话书',ride:'过山车',game:'画像',globe:'瓶中世界',gift:'礼物',park:'游园会'}
 const entries = Object.entries(pages)
 $('#winter').innerHTML =
   `<div id="mast"><button class="wr-brand" title="敲一敲书脊" aria-label="敲响冬夜钟声">${svg(BookOpen)} Winter Reverie</button>
 <div class="wr-links">${entries.map(([k, label]) => `<a aria-label="${label}" data-short="${short[k]}" href="?scene=${k}" ${k === page ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</div>
-<div class="wr-tools"><button title="全屏" id="wr-full">${svg(Expand)}</button><button title="设置" id="wr-options">${svg(Settings2)}</button></div>
+<div class="wr-tools"><button id="wr-lang" title="切换到中文" aria-label="切换到中文">中文</button><button title="全屏" id="wr-full">${svg(Expand)}</button><button title="设置" id="wr-options">${svg(Settings2)}</button></div>
 </div>
 <aside id="preferences" hidden><div><b>体验设置</b><button id="wr-x" aria-label="关闭">${svg(X)}</button></div>
 <label>画质<select id="quality">${['低', '中', '高', '极致'].map((v, i) => `<option value="${i}">${v}</option>`).join('')}</select></label>
@@ -37,6 +39,8 @@ $('#winter').innerHTML =
 <label>檐下飘雪<input type="checkbox" id="flurry"></label>
 <details class="gesture"><summary>怎么操作这个场景</summary><p></p></details>
 <small id="save-state" role="status">自动保存 · 画质在下次进入场景时生效</small></aside>`
+$('#wr-lang').onclick = () => setLang(getLang() === 'en' ? 'zh' : 'en')
+setLang(getLang())
 $('#wr-options').onclick = $('#wr-x').onclick = () => ($('#preferences').hidden = !$('#preferences').hidden)
 $('#wr-full').onclick = async () => {
   try {

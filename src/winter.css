@@ -119,3 +119,5 @@ body.still #preferences{animation:none}
 #mast .wr-links a:after{content:attr(data-short);font-size:clamp(11px,3.38vw,14px);letter-spacing:.025em}
 }
 body:has(#preferences:not([hidden])) #wr-tip{display:none}
+
+#wr-lang{width:auto!important;padding:0 8px;font-size:13px;letter-spacing:.04em;white-space:nowrap}
